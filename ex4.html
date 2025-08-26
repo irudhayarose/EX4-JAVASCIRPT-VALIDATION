@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Order Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #8B4513;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+
+        .checkbox-item input {
+            margin-right: 5px;
+        }
+
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        
+        .alert-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .alert-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+            max-width: 400px;
+            z-index: 1001;
+        }
+
+        .alert-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .alert-content {
+            padding: 20px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .alert-buttons {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            text-align: right;
+        }
+
+        .alert-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .alert-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .alert-btn.cancel {
+            background-color: #6c757d;
+        }
+
+        .alert-btn.cancel:hover {
+            background-color: #545b62;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>☕ Cafe Order Form</h1>
+        
+        <form id="cafeForm">
+            <div class="form-group">
+                <label for="customerName">Customer Name <span class="required">*</span></label>
+                <input type="text" id="customerName" name="customerName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone">
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="text" id="age" name="age" placeholder="Enter your age">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" placeholder="Enter your address">
+            </div>
+
+            <div class="form-group">
+                <label for="orderType">Order Type <span class="required">*</span></label>
+                <select id="orderType" name="orderType">
+                    <option value="">Select order type</option>
+                    <option value="dine-in">Dine In</option>
+                    <option value="takeaway">Takeaway</option>
+                    <option value="delivery">Delivery</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="orderDate">Preferred Date</label>
+                <input type="text" id="orderDate" name="orderDate" placeholder="Enter preferred date">
+            </div>
+
+            <div class="form-group">
+                <label for="orderTime">Preferred Time</label>
+                <input type="text" id="orderTime" name="orderTime" placeholder="Enter preferred time">
+            </div>
+
+            <div class="form-group">
+                <label for="customerType">Customer Type</label>
+                <select id="customerType" name="customerType">
+                    <option value="">Select customer type</option>
+                    <option value="regular">Regular Customer</option>
+                    <option value="new">New Customer</option>
+                    <option value="vip">VIP Customer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" name="paymentMethod">
+                    <option value="">Select payment method</option>
+                    <option value="cash">Cash</option>
+                    <option value="card">Credit/Debit Card</option>
+                    <option value="upi">UPI</option>
+                    <option value="wallet">Digital Wallet</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Items:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="coffee" name="items" value="Coffee - $3">
+                        <label for="coffee">Coffee</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="tea" name="items" value="Tea - $2">
+                        <label for="tea">Tea</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="sandwich" name="items" value="Sandwich - $5">
+                        <label for="sandwich">Sandwich</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cake" name="items" value="Cake - $4">
+                        <label for="cake">Cake</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="juice" name="items" value="Juice - $3">
+                        <label for="juice">Juice</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="tableNumber">Table Number (for dine-in):</label>
+                <select id="tableNumber" name="tableNumber">
+                    <option value="">Select table</option>
+                    <option value="1">Table 1</option>
+                    <option value="2">Table 2</option>
+                    <option value="3">Table 3</option>
+                    <option value="4">Table 4</option>
+                    <option value="5">Table 5</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="specialRequests">Special Requests</label>
+                <input type="text" id="specialRequests" name="specialRequests" placeholder="Any special requests">
+            </div>
+
+            <div class="form-group">
+                <label for="discountCode">Discount Code</label>
+                <input type="text" id="discountCode" name="discountCode" placeholder="Enter discount code if any">
+            </div>
+
+            <div class="form-group">
+                <label for="orderNotes">Order Notes</label>
+                <input type="text" id="orderNotes" name="orderNotes" placeholder="Additional notes for your order">
+            </div>
+
+            <button type="button" class="submit-btn" onclick="placeOrder()">Place Order</button>
+        </form>
+    </div>
+
+    
+    <div id="alertOverlay" class="alert-overlay">
+        <div class="alert-box">
+            <div class="alert-header">
+                <span id="alertTitle">Alert</span>
+            </div>
+            <div class="alert-content">
+                <p id="alertMessage"></p>
+            </div>
+            <div class="alert-buttons">
+                <button class="alert-btn" id="alertOK" onclick="closeAlert()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        function showAlert(title, message) {
+            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertMessage').textContent = message;
+            document.getElementById('alertOverlay').style.display = 'block';
+        }
+
+        function closeAlert() {
+            document.getElementById('alertOverlay').style.display = 'none';
+        }
+
+       
+        document.getElementById('alertOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAlert();
+            }
+        });
+
+        function placeOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const orderType = document.getElementById('orderType').value;
+            const selectedItems = document.querySelectorAll('input[name="items"]:checked');
+            
+            
+            if (!name) {
+                showAlert('Missing Information', 'Please enter your name to place the order!');
+                document.getElementById('customerName').focus();
+                return false;
+            }
+            
+            if (!email) {
+                showAlert('Missing Information', 'Please enter your email address to place the order!');
+                document.getElementById('email').focus();
+                return false;
+            }
+            
+            if (!phone) {
+                showAlert('Missing Information', 'Please enter your phone number to place the order!');
+                document.getElementById('phone').focus();
+                return false;
+            }
+            
+            if (!orderType) {
+                showAlert('Missing Information', 'Please select an order type to place the order!');
+                document.getElementById('orderType').focus();
+                return false;
+            }
+            
+            if (selectedItems.length === 0) {
+                showAlert('Missing Information', 'Please select at least one item to place your order!');
+                return false;
+            }
+            
+            showAlert('Success!', 'Order Placed Successfully!');
+            
+         
+            document.getElementById('cafeForm').reset();
+            return false;
+        }
+    </script>
+</body>
+</html>
